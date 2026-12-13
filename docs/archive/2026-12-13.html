@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오늘의 브리핑 · 2026-12-13</title>
+<meta name="theme-color" content="#1a1612">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&family=Pretendard:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4ede0;--ink:#1a1612;--ink-soft:#4a3f33;--ink-light:#7a6a55;--seal-red:#a8231f;--line:rgba(26,22,18,0.18);--line-soft:rgba(26,22,18,0.08);}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--paper);color:var(--ink);font-family:'Noto Serif KR',Georgia,serif;line-height:1.7;}
+.container{max-width:1280px;margin:0 auto;padding:36px 28px 60px;}
+.masthead{border-top:4px double var(--ink);border-bottom:1px solid var(--ink);padding:18px 0 14px;margin-bottom:8px;}
+.masthead-top{display:flex;justify-content:space-between;font-family:'Pretendard',sans-serif;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:18px;flex-wrap:wrap;gap:12px;}
+.title-block{text-align:center;}
+.eyebrow{font-family:'Playfair Display',serif;font-style:italic;font-size:13px;letter-spacing:0.3em;color:var(--ink-light);text-transform:uppercase;margin-bottom:4px;}
+.masthead h1{font-family:'Noto Serif KR',serif;font-weight:900;font-size:clamp(38px,6vw,64px);letter-spacing:-0.02em;line-height:1;margin:4px 0;}
+.masthead h1 .accent{color:var(--seal-red);}
+.masthead-subtitle{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:var(--ink-soft);margin-top:6px;}
+.masthead-bottom{display:flex;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-family:'Pretendard',sans-serif;font-size:12px;color:var(--ink-soft);flex-wrap:wrap;gap:12px;}
+.hero{background:var(--ink);color:var(--paper);padding:36px 40px;margin:24px 0 32px;position:relative;overflow:hidden;}
+.hero-content{position:relative;z-index:1;}
+.hero-eyebrow{font-family:'Playfair Display',serif;font-style:italic;font-size:12px;color:#ffb8b5;letter-spacing:0.3em;text-transform:uppercase;margin-bottom:12px;}
+.hero h2{font-family:'Noto Serif KR',serif;font-weight:900;font-size:clamp(24px,3vw,32px);line-height:1.3;margin-bottom:14px;}
+.hero a.hero-link{color:inherit;text-decoration:none;}
+.hero p{font-family:'Pretendard',sans-serif;font-size:14px;line-height:1.7;opacity:0.85;max-width:800px;}
+.hero .hero-meta{font-family:'Pretendard',sans-serif;font-size:11px;color:#ffb8b5;letter-spacing:0.1em;margin-top:14px;text-transform:uppercase;opacity:0.7;}
+.news-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:0;}
+.category{padding:28px 26px;border:1px solid var(--line);margin:-0.5px;background:var(--paper);display:flex;flex-direction:column;}
+.category:nth-child(1){grid-column:span 7;background:rgba(168,35,31,0.04);}
+.category:nth-child(2){grid-column:span 5;}
+.category:nth-child(3),.category:nth-child(4),.category:nth-child(5){grid-column:span 4;}
+.category:nth-child(6),.category:nth-child(7){grid-column:span 6;}
+.category:nth-child(8){grid-column:span 5;}
+.category:nth-child(9){grid-column:span 4;}
+.category:nth-child(10){grid-column:span 3;}
+.category:nth-child(11){grid-column:span 4;}
+.category:nth-child(12){grid-column:span 8;}
+.cat-header{display:flex;justify-content:space-between;padding-bottom:14px;margin-bottom:18px;border-bottom:2px solid var(--ink);}
+.cat-title{display:flex;align-items:baseline;gap:10px;}
+.cat-num{font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:var(--ink-light);}
+.cat-name{font-family:'Noto Serif KR',serif;font-weight:800;font-size:22px;}
+.cat-name .han{font-size:14px;color:var(--seal-red);font-weight:700;margin-left:4px;vertical-align:super;}
+.cat-en{font-family:'Playfair Display',serif;font-style:italic;font-size:12px;color:var(--ink-light);margin-top:4px;}
+.cat-icon{font-size:22px;color:var(--ink-light);}
+.news-item{padding:14px 0;border-bottom:1px dotted var(--line-soft);}
+.news-item a{color:inherit;text-decoration:none;display:block;}
+.news-item a:hover .news-headline{color:var(--seal-red);}
+.news-headline{font-family:'Noto Serif KR',serif;font-weight:700;color:var(--ink);font-size:15.5px;line-height:1.45;margin-bottom:6px;}
+.news-summary{font-family:'Noto Serif KR',serif;font-size:13px;color:var(--ink-soft);line-height:1.65;margin-bottom:6px;}
+.news-meta{font-family:'Pretendard',sans-serif;font-size:11px;color:var(--ink-light);display:flex;gap:8px;}
+.news-meta .source{font-weight:600;}
+@media(max-width:900px){.container{padding:20px 16px 50px;}.news-grid{display:block;}.category,.category:nth-child(n){grid-column:span 12;margin:0;}.masthead h1{font-size:42px;}}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="masthead">
+    <div class="masthead-top">
+      <span>2026년 12월 13일 (일)</span><span>Edition 347</span><span>Seoul · Korea</span>
+    </div>
+    <div class="title-block">
+      <div class="eyebrow">Your Personal Morning Press</div>
+      <h1>오늘의 <span class="accent">브리핑</span></h1>
+      <div class="masthead-subtitle">Twelve Categories — Free &amp; Auto-Generated</div>
+    </div>
+    <div class="masthead-bottom">
+      <div style="font-family:'IBM Plex Mono',monospace;">2026-12-13 18:46 KST</div>
+      <div style="font-family:'Playfair Display',serif;font-style:italic;">Free. Daily. Delivered.</div>
+    </div>
+  </header>
+  
+        <section class="hero">
+          <div class="hero-content">
+            <div class="hero-eyebrow">Today's Headline</div>
+            <a href="https://www.ktv.go.kr/content/view?content_id=765503" target="_blank" class="hero-link">
+              <h2>이 시각 주요뉴스 (26. 12. 13. 12시)</h2>
+            </a>
+            <p>이 시각 주요 뉴스입니다. 1. 이 대통령, 미국·페루 순방···G20 정상회의 참석 이재명 대통령이 오늘(13일)부터 오는 19일까지 미국과 페루를 순방합니다. 이 대통령은 미국 마이애미에서 동포 간담회와 G20...</p>
+            <div class="hero-meta">KTV · 6시간 전</div>
+          </div>
+        </section>
+  <section class="news-grid">
+    <article class="category">
+      <header class="cat-header">
+        <div class="cat-title">
+          <span class="cat-num">I.</span>
+          <div>
+            <div class="cat-name">주요뉴스<span class="han">主要</span></div>
+            <div class="cat-en">Top Stories</div>
+          </div>
+        </div>
+        <span class="cat-icon">★</span>
+      </header>
+      
+            <div class="news-item">
+              <a href="https://www.ktv.go.kr/content/view?content_id=765503" target="_blank" rel="noopener">
+                <div class="news-headline">이 시각 주요뉴스 (26. 12. 13. 12시)</div>
+                <div class="news-summary">이 시각 주요 뉴스입니다. 1. 이 대통령, 미국·페루 순방···G20 정상회의 참석 이재명 대통령이 오늘(13일)부터 오는 19일까지 미국과 페루를 순방합니다. 이 대통령은 미국 마이애미에서 동포 간담회와 G20...</div>
+                <div class="news-meta"><span class="source">KTV</span><span>·</span><span>6시간 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="http://kor.theasian.asia/archives/425078" target="_blank" rel="noopener">
+                <div class="news-headline">[오늘의 아시아] G20 트럼프·시진핑 15일 만찬·말레이시아 동해안철도...</div>
+                <div class="news-summary">2026년 12월 13일 일요일아시아엔은 일요일판 ‘오늘의 아시아’를 통해 동아시아·동남아시아·남아시아·중앙아시아·서아시아 등 5개 권역의 주요 뉴스를 소개한다. 각국 언론과 국제통신사, 국제기구의 발표 등을...</div>
+                <div class="news-meta"><span class="source">KOR</span><span>·</span><span>10시간 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/449/0000370537?sid=100" target="_blank" rel="noopener">
+                <div class="news-headline">국민의힘 “탄핵 내란”…민주당 “계엄 사과부터”</div>
+                <div class="news-summary">오늘의 주요뉴스입니다. 1. 조희대 대법원장 탄핵에 반대하는 국민의힘이 장외투쟁에 나섰습니다. 민주당은 여론전 말고 계엄 사과부터 하라고 지적했습니다. 2. 한준호 장관 후보자가 민주당 의원들에게 보낸 '형님...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>1일 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://www.ktv.go.kr/content/view?content_id=765500" target="_blank" rel="noopener">
+                <div class="news-headline">이 시각 주요뉴스 (26. 12. 12. 12시)</div>
+                <div class="news-summary">오늘은 전국이 대체로 맑겠습니다. 다만 오후부터 구름이 많아지겠습니다. 낮 최고기온은 5~13도로 예보됐습니다. 미세먼지 농도는 모든 권역에서 '좋음'~'보통' 수준을 보이겠습니다. 지금까지 이 시각...</div>
+                <div class="news-meta"><span class="source">KTV</span><span>·</span><span>1일 전</span></div>
+              </a>
+            </div>
+    </article>
+    <article class="category">
+      <header class="cat-header">
+        <div class="cat-title">
+          <span class="cat-num">II.</span>
+          <div>
+            <div class="cat-name">정치<span class="han">政治</span></div>
+            <div class="cat-en">Politics</div>
+          </div>
+        </div>
+        <span class="cat-icon">⬢</span>
+      </header>
+      
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/018/0006424615?sid=102" target="_blank" rel="noopener">
+                <div class="news-headline">&quot;삼권분립 무너뜨리지 마라&quot;…다시 나선 대학생들</div>
+                <div class="news-summary">이 같은 반발의 이면에는 청년들의 팍팍한 삶은 돌보지 않고 정치적 셈법에만 몰두하는 정치권을 향한 분노가 깔려 있다는 해석도 나온다. 13일 서울 성북구 고려대에 조희대 대법원장 탄핵소추안 국회 통과에 대한...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>1분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/005/0001890934?sid=102" target="_blank" rel="noopener">
+                <div class="news-headline">탄핵소추안 곳곳 논리적 모순… 曺, 소추권 남용 주장할 듯</div>
+                <div class="news-summary">대한 정치적 압박 수단으로 이용했다는 우려를 낳았다”고 지적한 바 있다. 대표적인 지점은 12·3 비상계엄... 이는 한덕수 전 국무총리 탄핵심판에서 재판관 5인이 “대통령 권한대행(한 전 총리)이 국회가 선출한...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>1분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="http://www.kjdaily.com/article.php?aid=1797154679695325002" target="_blank" rel="noopener">
+                <div class="news-headline">전남광주에 열린 ‘기회의 창’…지역 역량이 성패 가른다</div>
+                <div class="news-summary">무엇보다, 지역 정치권은 중앙정부와 국회를 상대로 필요한 법률과 예산을 확보하고, 자치단체는 기업 투자와 산업시설 조성을 위한 행정적 기반을 마련해야 한다. 지역 대학과 연구기관은 산업 현장에서 필요로 하는...</div>
+                <div class="news-meta"><span class="source">KJDAILY</span><span>·</span><span>1분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="http://kor.theasian.asia/archives/425308" target="_blank" rel="noopener">
+                <div class="news-headline">[대학가 시국선언] 아주대 “민주주의 수호라는 명분 뒤에, 국민의 삶은...</div>
+                <div class="news-summary">이른 정치 상황을 비판하고 범여권의 자성과 쇄신을 촉구했다.아주대 총학생회는 탄핵소추가 헌법이 부여한... 탄핵소추안이 국회를 통과했습니다. 대법원장의 직무는 정지되었으며, 12월 11일에는 법원행정처 폐지와...</div>
+                <div class="news-meta"><span class="source">KOR</span><span>·</span><span>1분 전</span></div>
+              </a>
+            </div>
+    </article>
+    <article class="category">
+      <header class="cat-header">
+        <div class="cat-title">
+          <span class="cat-num">III.</span>
+          <div>
+            <div class="cat-name">AI·테크<span class="han">技術</span></div>
+            <div class="cat-en">AI & Tech</div>
+          </div>
+        </div>
+        <span class="cat-icon">◎</span>
+      </header>
+      
+            <div class="news-item">
+              <a href="https://www.wikitree.co.kr/articles/1182847" target="_blank" rel="noopener">
+                <div class="news-headline">앤트로픽도 팔로알토도 아니다…서학개미 순매수 1위 '이곳'</div>
+                <div class="news-summary">인공지능(AI) 반도체 조정장에 저가 매수세가 유입된 가운데 나스닥에 상장한 앤트로픽과 사이버보안 대장주 팔로알토 네트웍스로 투자자 자금이 대거 이동한 결과다.주식하는 사람 / 단순 자료 사진. 기사...</div>
+                <div class="news-meta"><span class="source">WIKITREE</span><span>·</span><span>1분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="http://www.kjdaily.com/article.php?aid=1797154679695325002" target="_blank" rel="noopener">
+                <div class="news-headline">전남광주에 열린 ‘기회의 창’…지역 역량이 성패 가른다</div>
+                <div class="news-summary">이재명 대통령이 호남 반도체 산업 육성에 자신의 정치적 운명까지 걸겠다는 의지를 밝힌 데 이어 광주 군공항 이전, 인공지능(AI)·에너지 등 미래산업 육성 구상이 맞물리면서 호남의 산업 지형과 경제 구조에...</div>
+                <div class="news-meta"><span class="source">KJDAILY</span><span>·</span><span>1분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/029/0003064264?sid=101" target="_blank" rel="noopener">
+                <div class="news-headline">[기획] 삼성, 리벨리온에 2억달러… 토종 AI칩 키운다</div>
+                <div class="news-summary">삼성전자가 국내 대표 인공지능(AI) 반도체 설계(팹리스) 스타트업 리벨리온에 2억달러(약 2655억원) 지분 투자에 나선다. 경영권 인수를 제외하면, 삼성전자가 국내 비상장 벤처기업에 투자한 사례로는 역대...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>1분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/018/0006424615?sid=102" target="_blank" rel="noopener">
+                <div class="news-headline">&quot;삼권분립 무너뜨리지 마라&quot;…다시 나선 대학생들</div>
+                <div class="news-summary">서이종 서울대 사회학과 명예교수는 “청년세대는 인공지능(AI)시대, 초고령사회의 도래로 그 짐을 오롯이 떠안을 수 있다는 우려가 가중되고 있다”라며 “사회경제적 어려움과 그에 대한 집권세력의 무능력에 대한...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>1분 전</span></div>
+              </a>
+            </div>
+    </article>
+    <article class="category">
+      <header class="cat-header">
+        <div class="cat-title">
+          <span class="cat-num">IV.</span>
+          <div>
+            <div class="cat-name">부동산<span class="han">不動産</span></div>
+            <div class="cat-en">Real Estate</div>
+          </div>
+        </div>
+        <span class="cat-icon">⌂</span>
+      </header>
+      
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/003/0014380549?sid=101" target="_blank" rel="noopener">
+                <div class="news-headline">[그래픽] 부동산 전문가가 본 ‘내년 부동산시장 전망’</div>
+                <div class="news-summary">서울 아파트값이 2주 연속 하락한 가운데 내년에는 입주물량 감소와 전세시장 불안이 집값의 변수가 될 전망이다. 전문가들은 내년 상반기까지 매수세가 위축될 것으로 보면서도 전셋값 상승과 대출 여건 변화...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>4분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/016/0002736336?sid=101" target="_blank" rel="noopener">
+                <div class="news-headline">김동현, 50억 ‘주인 대출’ 끼고 산 압구정 100억 집…두 달 만에 77억 ...</div>
+                <div class="news-summary">종합격투기 선수 출신 방송인 김동현이 절반가량을 빚으로 마련해 사들인 압구정 아파트의 몸값이 두 달 만에 20억원 넘게 내린 것으로 알려졌다. 13일 부동산 업계에 따르면 김동현은 지난 9월 23일 서울 강남구...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>15분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/022/0004182700?sid=100" target="_blank" rel="noopener">
+                <div class="news-headline">李대통령 “불법투기 땐 이익 이상 환수… 전담기구 만들 것”</div>
+                <div class="news-summary">불법 부동산 투기행위를 근절하기 위한 전담기구를 설치하고 투기이익 이상을 환수하겠다는 방침을 밝혔다.... 자신의 성남시 분당구 아파트 매각 과정에서 17억7000만원의 근저당을 설정한 일을 불법투기와 연관...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>16분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/014/0005618377?sid=101" target="_blank" rel="noopener">
+                <div class="news-headline">서울 아파트 한채 값이면 도쿄선 건물주?… 섣부른 투자는 금물['역대급...</div>
+                <div class="news-summary">일본 부동산 조사업체 도쿄칸테이 집계에서 도쿄 23구 아파트 70㎡ 기준 평균 호가는 올해 6월부터 10월까지 5개월 연속 하락했다. 강남3구에 빗댈 수 있는 '도심 6구'도 5월부터 6개월 연속 하락,...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>27분 전</span></div>
+              </a>
+            </div>
+    </article>
+    <article class="category">
+      <header class="cat-header">
+        <div class="cat-title">
+          <span class="cat-num">V.</span>
+          <div>
+            <div class="cat-name">주식·금융<span class="han">金融</span></div>
+            <div class="cat-en">Markets</div>
+          </div>
+        </div>
+        <span class="cat-icon">⟁</span>
+      </header>
+      
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/016/0002736337?sid=101" target="_blank" rel="noopener">
+                <div class="news-headline">“내년 투자가 궁금해?” 다들 주목하는 키워드…‘보안’도 이젠 옥석...</div>
+                <div class="news-summary">특히 국내 보안주는 가파른 상승 탄력을 보이며 내년 증시를 이끌 핵심 섹터로 부상하는 분위기다. 다만... 이 기간 상승률은 65.9%로, 코스피 상승률(13.6%)을 압도했다. 다만 지난 11일에는 코스피가...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>4분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/014/0005618396?sid=101" target="_blank" rel="noopener">
+                <div class="news-headline">코스피 5000 지키나… 마이크론 실적 주목[주간 증시 전망]</div>
+                <div class="news-summary">13일 한국거래소에 따르면 지난주(12월 7~11일) 코스피는 5241.55에서 5064.32로 3.38% 하락했다. 같은 기간 유가증권시장에서 외국인은 6조4500억원어치를 순매도했다. 지난주 증시는 상승과...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>10분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/014/0005618393?sid=101" target="_blank" rel="noopener">
+                <div class="news-headline">SK하닉 자사주 매입 마무리… 수급공백 커지는 연말 증시</div>
+                <div class="news-summary">금융당국이 증시 안정을 위해 자사주 일일 취득 한도를 완화한 지난달 24일부터 지난 11일까지 코스피·코스닥 상장사의 자사주 매입액은 11조5000억원으로 추산된다. 이 가운데 SK하이닉스가 10조4000억원으로...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>13분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/011/0004692355?sid=101" target="_blank" rel="noopener">
+                <div class="news-headline">거래도, 손바뀜도, 관심도 줄었다… 코스피 ‘3중 가뭄’</div>
+                <div class="news-summary">투자자의 관심도를 간접적으로 알아볼 수 있는 증시 관련 검색도 연중 고점 대비 크게 꺾이며 시장 열기가 빠르게 식고 있다. 13일 한국거래소에 따르면 코스피 일평균 거래대금은 12월 18조 36억 원으로 연중...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>32분 전</span></div>
+              </a>
+            </div>
+    </article>
+    <article class="category">
+      <header class="cat-header">
+        <div class="cat-title">
+          <span class="cat-num">VI.</span>
+          <div>
+            <div class="cat-name">경제<span class="han">經濟</span></div>
+            <div class="cat-en">Economy</div>
+          </div>
+        </div>
+        <span class="cat-icon">$</span>
+      </header>
+      
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/014/0005618408?sid=110" target="_blank" rel="noopener">
+                <div class="news-headline">[기고] 반도체가 벌어준 기회, 기초과학에 심자</div>
+                <div class="news-summary">전례 없는 반도체 호황이 한국 경제에 좀처럼 오지 않을 기회를 안겨주고 있다. 이 과실을 어디에 쓰느냐가 다음 세대 대한민국의 위상을 결정한다. 답은 분명하다. 오늘의 반도체 신화도 하루아침에 이뤄진 것이...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>5분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://www.kfenews.co.kr/news/articleView.html?idxno=669928" target="_blank" rel="noopener">
+                <div class="news-headline">KB금융, '세상을 바꾼 순간들' 개최</div>
+                <div class="news-summary">사진=KB금융그룹 한국금융경제신문=김선재 기자 | KB금융그룹이 그룹 대표 캐릭터 '스타프렌즈'를 통해 인류의 역사와 문명을 바꾼 도전과 혁신의 순간들을 재해석한 미술 특별전을 개최한다. 역사적 사건과 새로운...</div>
+                <div class="news-meta"><span class="source">KFENEWS</span><span>·</span><span>17분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/022/0004182695?sid=100" target="_blank" rel="noopener">
+                <div class="news-headline">李대통령, G20 순방길… 한반도 현안 논의 주목</div>
+                <div class="news-summary">이 대통령은 경제성장과 에너지, 혁신을 화두로 글로벌 경제 현안에 대한 한국의 기여 방안을 제시하고 주요국 정상들과 접촉하며 국익 중심 실용외교를 이어간다는 구상이다. 이 대통령은 이날 성남 서울공항을 통해...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>18분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/015/0005365162?sid=101" target="_blank" rel="noopener">
+                <div class="news-headline">&quot;美 추가 긴축, 채권값에 이미 반영…지금은 5년물 투자 적기&quot;</div>
+                <div class="news-summary">우량 채권에 투자할 적기입니다.” 모히트 미탈 핌코 코어전략 최고투자책임자(CIO)는 이달 초 서울 여의도 콘래드호텔에서 한 한국경제신문과의 인터뷰에서 “현재 미국 국채를 비롯한 글로벌 우량 채권에 분산...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>18분 전</span></div>
+              </a>
+            </div>
+    </article>
+    <article class="category">
+      <header class="cat-header">
+        <div class="cat-title">
+          <span class="cat-num">VII.</span>
+          <div>
+            <div class="cat-name">국제·외교<span class="han">外交</span></div>
+            <div class="cat-en">International</div>
+          </div>
+        </div>
+        <span class="cat-icon">◐</span>
+      </header>
+      
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/022/0004182707?sid=104" target="_blank" rel="noopener">
+                <div class="news-headline">트럼프 리조트로 모이는 정상들… 푸틴 온라인 참석 [G20 정상회의]</div>
+                <div class="news-summary">AFP·로이터연합뉴스 G20은 1999년 아시아 금융위기를 계기로 출범한 국제 경제 공조 협의체다. 하지만 JD 밴스... 공동선언 합의가 무산되면 10월 애틀랜타 외교장관회의처럼 미국 주도의 의장 성명으로 대체될...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>14분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/022/0004182706?sid=104" target="_blank" rel="noopener">
+                <div class="news-headline">트럼프, 대중견제보다 무역휴전 연장에 무게 [G20 정상회의]</div>
+                <div class="news-summary">선전국제교류센터에서 열린 2026 아시아태평양경제협력체(APEC) 정상회의 공식 기념 촬영에서 만나 포즈를 취하고 있다. 연합뉴스 이에 따라 무역 휴전 연장 여부, 반도체 수출 통제, 희토류 수출 통제 등 주요...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>14분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/014/0005618382?sid=104" target="_blank" rel="noopener">
+                <div class="news-headline">&quot;韓, 수출 국가 넘어 기술·공급망 주도 '생태계 강국' 돼야&quot;['반도체만...</div>
+                <div class="news-summary">나빈 기리샨카르 미국 전략국제문제연구소(CSIS) 경제안보·기술부문 대표는 13일 파이낸셜뉴스와의... CSIS는 초당파적 싱크탱크로 외교·안보·경제·통상·기술 분야의 정책을 연구하고, 미국정부와 의회에 정책적...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>19분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://weeklytrade.co.kr/news/view.html?section=1&amp;category=136&amp;item=&amp;no=102754" target="_blank" rel="noopener">
+                <div class="news-headline">캐나다-인도, 포괄적경제동반자협정(CEPA) 협상 타결</div>
+                <div class="news-summary">상대국 외교관을 상호 추방할 정도로 관계가 악화한 바 있다.불과 2년 만에 양국이 광범위한 자유무역협정 협상을 타결했다는 사실은 미국 중심의 국제통상질서 변화가 중견국 간 경제협력을 얼마나 빠르게 촉진하고...</div>
+                <div class="news-meta"><span class="source">WEEKLYTRADE</span><span>·</span><span>25분 전</span></div>
+              </a>
+            </div>
+    </article>
+    <article class="category">
+      <header class="cat-header">
+        <div class="cat-title">
+          <span class="cat-num">VIII.</span>
+          <div>
+            <div class="cat-name">사회·사건<span class="han">社會</span></div>
+            <div class="cat-en">Society</div>
+          </div>
+        </div>
+        <span class="cat-icon">▤</span>
+      </header>
+      
+            <div class="news-item">
+              <a href="https://www.kbmaeil.com/article/20261213500166" target="_blank" rel="noopener">
+                <div class="news-headline">대구경찰, 연말연시 특별치안활동…학교·통학로 안전 강화</div>
+                <div class="news-summary">대구경찰청 관계자는 “가용 경찰력을 총동원해 연말연시 사건사고와 학교 및 통학로 주변 범죄를 예방하고, 유관기관과 긴밀히 협력해 지역사회 안전망을 더욱 촘촘히 구축하겠다”며 “학생과 학부모는 물론, 모든 대구...</div>
+                <div class="news-meta"><span class="source">KBMAEIL</span><span>·</span><span>2시간 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/002/0002470221?sid=102" target="_blank" rel="noopener">
+                <div class="news-headline">대구경찰, 연말연시 특별치안활동 돌입...학교 앞부터 골목길까지 촘촘...</div>
+                <div class="news-summary">대구경찰청 관계자는 &quot;가용 경찰력을 총동원해 연말연시 사건·사고는 물론 학교와 통학로 주변 범죄를 예방하고, 유관기관과 긴밀히 협력해 지역사회 안전망을 더욱 촘촘하게 구축하겠다&quot;며, &quot;학생과 학부모는 물론 모든...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>4시간 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://www.hidomin.com/news/articleView.html?idxno=733511" target="_blank" rel="noopener">
+                <div class="news-headline">대구경찰청, 학교 및 통학로에 경찰력 집중 배치…연말연시 특별 치안 ...</div>
+                <div class="news-summary">대구경찰청 관계자는 &quot;가용 경찰력을 총동원해 연말연시 사건·사고와 학교 주변 범죄를 예방하고, 유관 기관과 긴밀히 협력해 시민들이 안심할 수 있는 지역 사회 안전망을 구축하겠다&quot;고 말했다.</div>
+                <div class="news-meta"><span class="source">HIDOMIN</span><span>·</span><span>5시간 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/021/0002839617?sid=102" target="_blank" rel="noopener">
+                <div class="news-headline">대구경찰, 학교 안전 활동 강화…특별 치안 추진</div>
+                <div class="news-summary">대구경찰청 관계자는 “가용 경찰력을 총동원해 연말연시 사건·사고와 학교 및 통학로 주변 범죄를 예방하는 한편, 유관 기관과 긴밀히 협력해 지역사회 안전망을 더욱 촘촘히 구축하겠다”고 말했다.</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>8시간 전</span></div>
+              </a>
+            </div>
+    </article>
+    <article class="category">
+      <header class="cat-header">
+        <div class="cat-title">
+          <span class="cat-num">IX.</span>
+          <div>
+            <div class="cat-name">법률·판결<span class="han">法律</span></div>
+            <div class="cat-en">Law</div>
+          </div>
+        </div>
+        <span class="cat-icon">⚖</span>
+      </header>
+      
+            <div class="news-item">
+              <a href="https://www.kyongbuk.co.kr/news/articleView.html?idxno=4094126" target="_blank" rel="noopener">
+                <div class="news-headline">조희대 탄핵소추에 대구지법·고법 14일 각각 전체판사회의</div>
+                <div class="news-summary">대법원 2부는 14일 오전 11시 이상민 전 행정안전부 장관의 내란 중요임무 종사 등 혐의 사건 상고심 판결을 선고한다. 1심에서 징역 7년, 2심에서 징역 9년을 선고받은 이 전 장관의 최종 형량이 결정된다....</div>
+                <div class="news-meta"><span class="source">KYONGBUK</span><span>·</span><span>6분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/014/0005618385?sid=100" target="_blank" rel="noopener">
+                <div class="news-headline">與 &quot;탄핵 않는게 책무 방기&quot; vs 野 &quot;헌재, 당장 기각 결정을&quot;[초유의 대...</div>
+                <div class="news-summary">오세훈 서울시장은 이날 서울 광화문광장에서 조 대법원장 탄핵을 규탄하기 위한 1인 시위를 진행했다. 그는 &quot;탄핵소추는 판결에 대한 불만에서 비롯됐고, 법관을 겁박해서 원하는 판결을 얻어내기 위해 국민이 맡긴...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>18분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/022/0004182699?sid=100" target="_blank" rel="noopener">
+                <div class="news-headline">국힘 “헌재, 사법장악 광기 막아야… 신속 기각을” [대법원장 탄핵소...</div>
+                <div class="news-summary">뉴스1 정점식 원내대표는 13일 국회 기자간담회에서 “대법원장 탄핵은 이재명정부 사법부 장악의 본격적인 신호탄”이라며 “헌법재판소는 이 광기를 막아야 한다”고 밝혔다. 그는 “최대한 빠른 기각 판결이...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>18분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="http://kor.theasian.asia/archives/425277" target="_blank" rel="noopener">
+                <div class="news-headline">[대학가 시국선언] 수원대 “법치는 다수의 전리품이 아니다”</div>
+                <div class="news-summary">전국의 법원장과 일선 판사들이 반대하고, 법조계 원로와 국제사회까지 우려를 표했지만 국회는 귀를 닫았다. 견제의 수단이어야 할 탄핵이 정치적 목적을 위한 무기로 전락했다.판결이 마음에 들지 않으면 판사를...</div>
+                <div class="news-meta"><span class="source">KOR</span><span>·</span><span>26분 전</span></div>
+              </a>
+            </div>
+    </article>
+    <article class="category">
+      <header class="cat-header">
+        <div class="cat-title">
+          <span class="cat-num">X.</span>
+          <div>
+            <div class="cat-name">생활·날씨<span class="han">生活</span></div>
+            <div class="cat-en">Life</div>
+          </div>
+        </div>
+        <span class="cat-icon">✿</span>
+      </header>
+      
+            <div class="news-item">
+              <a href="http://www.sisunnews.co.kr/news/articleView.html?idxno=251318" target="_blank" rel="noopener">
+                <div class="news-headline">날씨부터 먹거리 걱정까지…'슈퍼 엘니뇨'란? [지식용어]</div>
+                <div class="news-summary">멀리 떨어진 태평양의 바닷물이 따뜻해지는 현상이 왜 우리 날씨와 생활에까지 영향을 미치는 것일까.... 농가는 작물별 재배·병해충 정보를, 물 관리기관은 강수 전망과 시설 상태를 함께 점검해야 한다. 피해가...</div>
+                <div class="news-meta"><span class="source">SISUNNEWS</span><span>·</span><span>2일 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/469/0000969969?sid=103" target="_blank" rel="noopener">
+                <div class="news-headline">긁을수록 더 가려운 겨울 피부… 보습만으로 부족하다면?</div>
+                <div class="news-summary">유용한 정보를 제공하기 위해 ‘약으로 읽는 건강’ 기획시리즈를 진행합니다. 겨울이면 피부가 땅기고... 동아제약 관계자는 &quot;피부건조증은 날씨와 생활 환경의 영향을 크게 받는 만큼 실내 습도 관리와 올바른 목욕...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>6일 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://www.joongdo.co.kr/web/view.php?key=20261115010005064" target="_blank" rel="noopener">
+                <div class="news-headline">[계룡다문화] 24절기, 자연의 시계로 배우는 지혜</div>
+                <div class="news-summary">24절기를 통해 우리는 계절의 시작을 가늠하고 다가올 날씨와 생활에 필요한 것들을 미리 준비했던 선조들의... 아무리 많은 지식과 정보가 넘쳐나더라도 자연을 직접 관찰하고 경험하며 얻는 깨달음은 또 다른 가치가...</div>
+                <div class="news-meta"><span class="source">JOONGDO</span><span>·</span><span>12월 06일</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://www.pointdaily.co.kr/news/articleView.html?idxno=328252" target="_blank" rel="noopener">
+                <div class="news-headline">그라비티 '라그나로크 몬스터 워치 페이스' 글로벌 출시</div>
+                <div class="news-summary">포링, 엔젤링, 데비루치, 코볼트, 바포메트 주니어 등 5종 디자인 중 취향대로 골라 적용할 수 있고 시계·걸음 수·배터리 잔량·날씨 등 생활 정보를 한눈에 보여준다. 구글 스마트워치 운영체제 Wear OS 5...</div>
+                <div class="news-meta"><span class="source">POINTDAILY</span><span>·</span><span>12월 01일</span></div>
+              </a>
+            </div>
+    </article>
+    <article class="category">
+      <header class="cat-header">
+        <div class="cat-title">
+          <span class="cat-num">XI.</span>
+          <div>
+            <div class="cat-name">문화·엔터<span class="han">文化</span></div>
+            <div class="cat-en">Culture</div>
+          </div>
+        </div>
+        <span class="cat-icon">♬</span>
+      </header>
+      
+            <div class="news-item">
+              <a href="http://www.gndomin.com/news/articleView.html?idxno=500717" target="_blank" rel="noopener">
+                <div class="news-headline">정기영 한국연예예술인협회 경남연합회장, 경남예술인상 수상</div>
+                <div class="news-summary">▲ 한국연예예술인협회 경남도연합회 정기영 회장이 경남 예술문화 발전과 대중예술 활성화에 기여한 공로를 인정받아 경남예술인상을 수상했다. 사단법인 한국연예예술인협회 경남도연합회 정기영 회장이 경남...</div>
+                <div class="news-meta"><span class="source">GNDOMIN</span><span>·</span><span>1시간 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://m.entertain.naver.com/article/213/0001411619" target="_blank" rel="noopener">
+                <div class="news-headline">또 한 명의 전설 떠났다…'비치 보이스' 男스타, 향년 85세 별세→사인...</div>
+                <div class="news-summary">미국 연예매체 TMZ와 피플 등은 지난 7일(현지 시각) 입수한 사망진단서를 인용해 마이크 러브의 직접 사인이... 대변인은 &quot;미국 문화의 아이콘이었던 그는 독보적인 재능과 여러 세대의 음악가들에게 준 영감으로...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>1시간 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://www.kbsm.net/news/view.php?idx=545722" target="_blank" rel="noopener">
+                <div class="news-headline">2026년 경주 예술 결실의 장...경주예총 예술인 한마당 열려</div>
+                <div class="news-summary">12일 경주예술의전당 5층 라운지에서 열린 이번 행사에는 문화예술계 관계자 및 주낙영 경주시장, 김석기 국회의원 등 기관장, 문인, 미술, 음악, 연극, 사진작가, 국악, 연예예술인 협회 등 7개 단체 예술인들이...</div>
+                <div class="news-meta"><span class="source">KBSM</span><span>·</span><span>2시간 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/138/0002251930?sid=103" target="_blank" rel="noopener">
+                <div class="news-headline">[콘텐츠뷰] AI시대에서 반추한 7080 대한민국의 가난과 폭력…지금 삶의...</div>
+                <div class="news-summary">사회·경제·문화적 현상으로 재해석하고 주관적인 시각으로 분석하는 코너입니다. &lt;편집자 주&gt; 7080은... 당대 연예계에 대한 취재를 바탕으로 사실과 허구를 교차시킨 드라마는 시청자들을 1960년대 가상의 도시...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>2시간 전</span></div>
+              </a>
+            </div>
+    </article>
+    <article class="category">
+      <header class="cat-header">
+        <div class="cat-title">
+          <span class="cat-num">XII.</span>
+          <div>
+            <div class="cat-name">헬스·과학<span class="han">健康</span></div>
+            <div class="cat-en">Health</div>
+          </div>
+        </div>
+        <span class="cat-icon">✚</span>
+      </header>
+      
+            <div class="news-item">
+              <a href="https://n.news.naver.com/mnews/article/014/0005618409?sid=101" target="_blank" rel="noopener">
+                <div class="news-headline">[C리즈]&quot;60개국 사로잡은 기술력… 휴대용 초음파로 K뷰티 노크&quot;</div>
+                <div class="news-summary">과학 전문가 조장희 박사가 지도교수였다. 류 대표는 의사가 된 뒤 건강검진센터 진단의사를 거쳐 응급실에서 2년여 동안 근무했다. 응급 현장에서 그는 대부분 업종이 아날로그에서 디지털로 전환된 것과 달리, 의료...</div>
+                <div class="news-meta"><span class="source">네이버뉴스</span><span>·</span><span>5분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="https://sjbnews.com/news/news.php?number=895216" target="_blank" rel="noopener">
+                <div class="news-headline">남원 스마트경로당, 전국 우수사례 선정</div>
+                <div class="news-summary">남원시가 추진한 스마트경로당 사업이 전국 우수사례로 선정돼 부총리 겸 과학기술정보통신부 장관 기관... 이를 통해 의료기관 방문이 어려운 어르신들이 가까운 경로당에서 의료서비스를 이용하고, 정기적인 건강측정...</div>
+                <div class="news-meta"><span class="source">SJBNEWS</span><span>·</span><span>14분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="http://www.kjdaily.com/article.php?aid=1797153788695289008" target="_blank" rel="noopener">
+                <div class="news-headline">목포시체육회, 민선 3기 ‘글로벌 스포츠 허브’ 도약 본격화</div>
+                <div class="news-summary">목포과학대학교 사회복지학과에 재학 중이며 시승장학회, 목포토박이 봉사단체 회장과 유한회사... 응급의료, 관광 자원을 연계한 공동 대응 체계를 구축한다. 국내외 전지훈련팀과 전국대회 유치로 상권 연계...</div>
+                <div class="news-meta"><span class="source">KJDAILY</span><span>·</span><span>20분 전</span></div>
+              </a>
+            </div>
+            <div class="news-item">
+              <a href="http://www.gndomin.com/news/articleView.html?idxno=500640" target="_blank" rel="noopener">
+                <div class="news-headline">경남대 앵커사업단, 보건의료정보학과 학생 공공정책 분야 진출 지원</div>
+                <div class="news-summary">경남대 앵커사업단(단장 최선욱)은 지난 8일 건강과학관 원무실습실에서 보건의료정보학과 재학생 50명을 대상으로 '2026학년도 보건의료정보학과 취업역량 강화 특강'을 개최했다. 이번 특강은 보건의료정보 분야의...</div>
+                <div class="news-meta"><span class="source">GNDOMIN</span><span>·</span><span>1시간 전</span></div>
+              </a>
+            </div>
+    </article></section>
+</div>
+</body></html>
